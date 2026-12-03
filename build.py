@@ -96,6 +96,7 @@ def page(slug, title, desc, body, campaign, ld=None):
 <meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}icon.png"><meta property="og:locale" content="ar_AR">
 <meta name="theme-color" content="#0d3b34">
+{'<meta name="google-site-verification" content="Y-gsYqESch3gqy-c6D6JP-3armjiHIMPgX2_01axOE8">' if not slug else ''}
 <link rel="icon" href="{depth}icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
