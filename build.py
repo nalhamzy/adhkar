@@ -13,6 +13,21 @@ import re
 import shutil
 from pathlib import Path
 
+# Google Analytics 4 (studio property, ID G-LGG5NC67BR): goes once in every page <head>.
+GA_TAG = """<!-- Google Analytics 4: property "Ideal Intelligence web sites", stream "All studio web sites", ID G-LGG5NC67BR.
+     Paste once inside <head> of every page. No ads storage anywhere; in the EEA, UK and Switzerland
+     GA cookies stay off (cookieless pings only). Same consent setup as Planify's public/ga.js. -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-LGG5NC67BR"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var n={ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"},
+eu=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"];
+gtag("consent","default",Object.assign({analytics_storage:"denied",region:eu},n));
+gtag("consent","default",Object.assign({analytics_storage:"granted"},n));})();
+gtag("js",new Date());
+gtag("config","G-LGG5NC67BR",{allow_google_signals:false,allow_ad_personalization_signals:false});
+</script>"""
+
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'docs'
 BASE = 'https://nalhamzy.github.io/adhkar/'
@@ -262,6 +277,7 @@ def page(slug, title, desc, body, campaign, ld=None):
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
 <link rel="stylesheet" href="{depth}style.css">
 {ldj}
+{GA_TAG}
 </head>
 <body>
 <header class="top"><a class="brand" href="{depth}">نبض الذكر</a><nav aria-label="الأقسام">{nav}</nav></header>
@@ -271,7 +287,9 @@ def page(slug, title, desc, body, campaign, ld=None):
 </main>
 <footer>
 <p>النصوص منقولة كما هي من كتاب «حصن المسلم» للشيخ سعيد بن علي القحطاني، عن موقع <a href="https://www.hisnmuslim.com/">hisnmuslim.com</a>.</p>
-<p>لا إعلانات ولا تسجيل ولا ملفات تتبّع. يُحفظ تقدمك في متصفحك فقط.</p>
+<p>لا إعلانات ولا تسجيل. يُحفظ تقدمك في متصفحك فقط.</p>
+<p>نستخدم Google Analytics لعدّ الزيارات: الصفحات التي تُفتح، والبلد على وجه التقريب، ونوع الجهاز. لا نعرض إعلانات ولا نبيع أي بيانات. في الاتحاد الأوروبي والمملكة المتحدة وسويسرا يعمل دون ملفات تعريف ارتباط تحليلية.</p>
+<p lang="en" dir="ltr">We use Google Analytics to count visits: which pages are viewed, the rough country and the type of device. We don't run ads or sell data. In the EU, UK and Switzerland it runs without analytics cookies.</p>
 <p>© 2026 Ideal AI · <a href="https://nalhamzy.github.io/nabdquran-web/">نور القرآن</a></p>
 </footer>
 <script src="{depth}app.js" defer></script>
@@ -392,6 +410,7 @@ def check(urls):
         p = OUT / u[len(BASE):] / 'index.html'
         t = p.read_text(encoding='utf-8')
         assert t.count('<h1>') == 1 and 'hisnmuslim.com' in t and 'utm_campaign' in t, u
+        assert t.count(GA_TAG) == 1 and t.count('googletagmanager.com/gtag/js') == 1, u
         assert f'<link rel="canonical" href="{u}">' in t and f'<loc>{u}</loc>' in sitemap, u
         title = html.unescape(re.search(r'<title>(.*?)</title>', t).group(1))
         desc = html.unescape(re.search(r'<meta name="description" content="(.*?)">', t).group(1))
