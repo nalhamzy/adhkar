@@ -96,25 +96,78 @@ GUIDES = [
      'الدعاء إذا نزل المطر، والذكر بعد نزوله، ودعاء الرعد والريح، ومن أدعية الاستسقاء، من حصن المسلم. بلا إعلانات.',
      'دعاء نزول المطر وما يتصل به كما ورد في حصن المسلم. اضغط على الدعاء لتعدّه.', 'rain'),
 ]
-# The REPEAT field says 1, but the book's own text of this item says (سبع مرات): count it 7 times.
-REPEAT_FROM_TEXT = {148: (7, 'سبع مرات')}
+GUIDES += [
+    # Round 2, added 2026-12-12.
+    ('dua-altaam', (69, 70, 71), 'دعاء قبل الطعام وبعده',
+     'دعاء قبل الطعام وبعده مكتوب | نبض الذكر',
+     'الدعاء قبل الطعام، والدعاء عند الفراغ منه، ودعاء الضيف لصاحب الطعام، مكتوبة بالتشكيل كما وردت في حصن المسلم. بلا إعلانات.',
+     'الدعاء قبل الطعام وبعده كما ورد في حصن المسلم. اضغط على الدعاء لتعدّه.', 'food'),
+    ('dua-alkhalaa', (6, 7), 'دعاء دخول الخلاء والخروج منه',
+     'دعاء دخول الخلاء والخروج منه مكتوب | نبض الذكر',
+     'دعاء دخول الخلاء ودعاء الخروج منه، مكتوب بالتشكيل كما ورد في حصن المسلم، مع عداد. بلا إعلانات وبلا تسجيل.',
+     'دعاء دخول الخلاء والخروج منه كما ورد في حصن المسلم. اضغط على الدعاء لتعدّه.', 'toilet'),
+    ('dua-salat-aljanaza', (55, 56), 'الدعاء للميت في صلاة الجنازة',
+     'الدعاء للميت في صلاة الجنازة مكتوب | نبض الذكر',
+     'الدعاء للميت في الصلاة عليه، والدعاء للفرط في الصلاة عليه، مكتوب بالتشكيل كما ورد في حصن المسلم. بلا إعلانات.',
+     'الدعاء للميت في الصلاة عليه كما ورد في حصن المسلم.', 'janaza'),
+    ('dua-alqunut', (32, 33), 'دعاء القنوت في الوتر',
+     'دعاء القنوت في الوتر مكتوب | نبض الذكر',
+     'دعاء قنوت الوتر، والذكر عقب السلام من الوتر، مكتوب بالتشكيل كما ورد في حصن المسلم، مع عداد. بلا إعلانات.',
+     'دعاء قنوت الوتر والذكر بعده كما ورد في حصن المسلم. اضغط على الدعاء لتعدّه.', 'qunut'),
+    ('dua-alghadab', (82,), 'دعاء الغضب',
+     'دعاء الغضب: ما يقال عند الغضب | نبض الذكر',
+     'دعاء الغضب مكتوبًا بالتشكيل كما ورد في حصن المسلم، مع عداد. بلا إعلانات وبلا تسجيل.',
+     'دعاء الغضب كما ورد في حصن المسلم.', 'anger'),
+    ('dua-alutas', (77, 78), 'دعاء العطاس',
+     'دعاء العطاس والرد على العاطس مكتوب | نبض الذكر',
+     'دعاء العطاس وما يقال للعاطس وما يرد به، مكتوب بالتشكيل كما ورد في حصن المسلم. بلا إعلانات وبلا تسجيل.',
+     'دعاء العطاس كما ورد في حصن المسلم. اضغط على الدعاء لتعدّه.', 'sneeze'),
+    ('dua-alsouq', (98,), 'دعاء دخول السوق',
+     'دعاء دخول السوق مكتوب | نبض الذكر',
+     'دعاء دخول السوق مكتوبًا بالتشكيل كما ورد في حصن المسلم، مع عداد. بلا إعلانات وبلا تسجيل.',
+     'دعاء دخول السوق كما ورد في حصن المسلم.', 'market'),
+    ('dua-man-raa-mubtala', (83,), 'دعاء من رأى مبتلى',
+     'دعاء من رأى مبتلى مكتوب | نبض الذكر',
+     'دعاء من رأى مبتلى مكتوبًا بالتشكيل كما ورد في حصن المسلم، مع عداد. بلا إعلانات وبلا تسجيل.',
+     'دعاء من رأى مبتلى كما ورد في حصن المسلم.', 'afflicted'),
+    ('kaffarat-almajlis', (85, 84), 'كفارة المجلس',
+     'دعاء كفارة المجلس مكتوب | نبض الذكر',
+     'دعاء كفارة المجلس، وما يقال في المجلس، مكتوب بالتشكيل كما ورد في حصن المسلم، مع عداد. بلا إعلانات.',
+     'كفارة المجلس وما يقال في المجلس كما ورد في حصن المسلم. اضغط على الذكر لتعدّه.', 'majlis'),
+    ('dua-aliftar', (68, 73), 'دعاء الإفطار',
+     'دعاء الإفطار للصائم مكتوب | نبض الذكر',
+     'الدعاء عند إفطار الصائم، والدعاء إذا أفطر عند أهل بيت، مكتوب بالتشكيل كما ورد في حصن المسلم. بلا إعلانات.',
+     'الدعاء عند إفطار الصائم كما ورد في حصن المسلم. اضغط على الدعاء لتعدّه.', 'iftar'),
+]
+# The REPEAT field says 1, but the book's own text of the item gives the count: count it that many times.
+REPEAT_FROM_TEXT = {148: (7, 'سبع مرات'), 119: (3, 'ثلاث مرات'), 195: (100, 'مائة مرة')}
 RELATED = {
     'azkar-alsabah': ['azkar-almasaa', 'azkar-alnawm', 'azkar-baad-alsalah', 'sebha'],
     'azkar-almasaa': ['azkar-alsabah', 'azkar-alnawm', 'sebha'],
-    'azkar-alnawm': ['azkar-alistiqaz', 'azkar-almasaa', 'dua-alhamm-walkarb'],
+    'azkar-alnawm': ['azkar-alistiqaz', 'azkar-almasaa', 'dua-alhamm-walkarb', 'dua-alqunut'],
     'azkar-baad-alsalah': ['azkar-aladhan', 'dua-almasjid', 'dua-alistikhara', 'sebha'],
     'azkar-alistiqaz': ['azkar-alsabah', 'dua-libs-althawb', 'azkar-alwudu'],
     'sebha': ['azkar-alsabah', 'azkar-almasaa', 'azkar-baad-alsalah'],
     'dua-alistikhara': ['azkar-baad-alsalah', 'dua-alhamm-walkarb', 'dua-alsafar'],
-    'dua-alsafar': ['dua-almanzil', 'dua-alistikhara', 'dua-almatar'],
+    'dua-alsafar': ['dua-almanzil', 'dua-alistikhara', 'dua-almatar', 'dua-alsouq'],
     'dua-almasjid': ['azkar-alwudu', 'azkar-aladhan', 'azkar-baad-alsalah'],
-    'dua-alhamm-walkarb': ['dua-alistikhara', 'dua-almareed', 'azkar-alsabah'],
-    'dua-almanzil': ['dua-alsafar', 'dua-almasjid', 'dua-libs-althawb'],
+    'dua-alhamm-walkarb': ['dua-alistikhara', 'dua-almareed', 'dua-alghadab', 'azkar-alsabah'],
+    'dua-almanzil': ['dua-alsafar', 'dua-almasjid', 'dua-libs-althawb', 'dua-altaam'],
     'azkar-aladhan': ['dua-almasjid', 'azkar-alwudu', 'azkar-baad-alsalah'],
     'dua-libs-althawb': ['dua-almanzil', 'azkar-alistiqaz', 'azkar-alsabah'],
-    'azkar-alwudu': ['azkar-aladhan', 'dua-almasjid', 'azkar-baad-alsalah'],
-    'dua-almareed': ['dua-alhamm-walkarb', 'azkar-alsabah', 'azkar-alnawm'],
+    'azkar-alwudu': ['azkar-aladhan', 'dua-almasjid', 'azkar-baad-alsalah', 'dua-alkhalaa'],
+    'dua-almareed': ['dua-alhamm-walkarb', 'dua-man-raa-mubtala', 'dua-salat-aljanaza', 'azkar-alsabah'],
     'dua-almatar': ['dua-alsafar', 'dua-alhamm-walkarb', 'azkar-alsabah'],
+    'dua-altaam': ['dua-aliftar', 'dua-almanzil', 'dua-libs-althawb'],
+    'dua-alkhalaa': ['azkar-alwudu', 'dua-almanzil', 'dua-libs-althawb'],
+    'dua-salat-aljanaza': ['dua-almareed', 'dua-alhamm-walkarb', 'azkar-baad-alsalah'],
+    'dua-alqunut': ['azkar-baad-alsalah', 'azkar-alnawm', 'dua-alistikhara'],
+    'dua-alghadab': ['dua-alhamm-walkarb', 'kaffarat-almajlis', 'azkar-alsabah'],
+    'dua-alutas': ['dua-man-raa-mubtala', 'kaffarat-almajlis', 'dua-altaam'],
+    'dua-alsouq': ['dua-alsafar', 'dua-almanzil', 'azkar-alsabah'],
+    'dua-man-raa-mubtala': ['dua-almareed', 'dua-alutas', 'dua-alhamm-walkarb'],
+    'kaffarat-almajlis': ['dua-alghadab', 'dua-alutas', 'sebha'],
+    'dua-aliftar': ['dua-altaam', 'azkar-almasaa', 'dua-alqunut'],
 }
 TASBIH = ['سُبْحَانَ اللَّهِ', 'الْحَمْدُ لِلَّهِ', 'اللَّهُ أَكْبَرُ', 'لَا إِلَهَ إِلَّا اللَّهُ', 'أَسْتَغْفِرُ اللَّهَ',
           'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ']
@@ -166,7 +219,7 @@ def guide_items(n):
     for iid, text, rep in items:
         if iid in REPEAT_FROM_TEXT:
             rep, says = REPEAT_FROM_TEXT[iid]
-            assert says in text, iid
+            assert says in re.sub(r'[ً-ْ]', '', text), iid  # compared without harakat
         out.append((iid, text, rep))
     return book, out
 
