@@ -44,3 +44,5 @@ select{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--l
 footer{border-top:1px solid var(--line);color:var(--mute);font-size:.9rem}
 footer p{margin:6px 0}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h2{font-size:1.3rem;line-height:1.4;margin:26px 0 10px}
+.rel{margin-top:26px}

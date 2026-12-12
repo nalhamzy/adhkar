@@ -51,6 +51,71 @@ PAGES = [
      'أذكار الاستيقاظ من النوم كاملة مكتوبة بالتشكيل من حصن المسلم، مع عداد.',
      'أذكار الاستيقاظ من النوم كما وردت في حصن المسلم.', 'waking'),
 ]
+GUIDES = [
+    # slug, chapters (in page order), h1, title, description, intro, campaign
+    # Chapters added 2026-12-12. Their texts are shown whole: square brackets in them are part
+    # of the dua (e.g. chapter 13), not side notes, so nothing is split out.
+    ('dua-alistikhara', (26,), 'دعاء صلاة الاستخارة',
+     'دعاء صلاة الاستخارة مكتوب كاملًا | نبض الذكر',
+     'دعاء صلاة الاستخارة مكتوبًا كاملًا بالتشكيل كما ورد في حصن المسلم، من حديث جابر بن عبد الله رضي الله عنهما. بلا إعلانات.',
+     'دعاء صلاة الاستخارة كما ورد في حصن المسلم.', 'istikhara'),
+    ('dua-alsafar', (96, 95, 105), 'دعاء السفر',
+     'دعاء السفر ودعاء الركوب مكتوب | نبض الذكر',
+     'دعاء السفر ودعاء الركوب وذكر الرجوع من السفر، مكتوبة بالتشكيل كما وردت في حصن المسلم، مع عداد. بلا إعلانات.',
+     'دعاء السفر ودعاء الركوب وذكر الرجوع من السفر كما وردت في حصن المسلم. اضغط على الذكر لتعدّه.', 'travel'),
+    ('dua-almasjid', (12, 13, 14), 'دعاء دخول المسجد والخروج منه',
+     'دعاء دخول المسجد والخروج منه مكتوب | نبض الذكر',
+     'دعاء الذهاب إلى المسجد ودعاء دخول المسجد ودعاء الخروج منه، مكتوبة بالتشكيل كما وردت في حصن المسلم. بلا إعلانات.',
+     'دعاء الذهاب إلى المسجد ودخوله والخروج منه كما ورد في حصن المسلم. اضغط على الذكر لتعدّه.', 'mosque'),
+    ('dua-alhamm-walkarb', (34, 35), 'دعاء الهم والحزن ودعاء الكرب',
+     'دعاء الهم والحزن ودعاء الكرب مكتوب | نبض الذكر',
+     'دعاء الهم والحزن ودعاء الكرب مكتوبة بالتشكيل كما وردت في حصن المسلم، مع عداد لكل دعاء. بلا إعلانات وبلا تسجيل.',
+     'دعاء الهم والحزن ودعاء الكرب كما وردت في حصن المسلم. اضغط على الدعاء لتعدّه.', 'distress'),
+    ('dua-almanzil', (11, 10), 'دعاء دخول المنزل والخروج منه',
+     'دعاء دخول المنزل والخروج منه مكتوب | نبض الذكر',
+     'الذكر عند دخول المنزل والذكر عند الخروج منه، مكتوب بالتشكيل كما ورد في حصن المسلم، مع عداد. بلا إعلانات.',
+     'الذكر عند دخول المنزل وعند الخروج منه كما ورد في حصن المسلم. اضغط على الذكر لتعدّه.', 'home'),
+    ('azkar-aladhan', (15,), 'أذكار الأذان',
+     'أذكار الأذان والدعاء بعد الأذان مكتوبة | نبض الذكر',
+     'أذكار الأذان كما وردت في حصن المسلم: ما يقال مع المؤذن وبعد تشهده، والدعاء بعد الأذان. مع عداد وبلا إعلانات.',
+     'أذكار الأذان كما وردت في حصن المسلم. اضغط على الذكر لتعدّه.', 'adhan'),
+    ('dua-libs-althawb', (2, 3, 4, 5), 'دعاء لبس الثوب',
+     'دعاء لبس الثوب والثوب الجديد مكتوب | نبض الذكر',
+     'دعاء لبس الثوب ولبس الثوب الجديد، والدعاء لمن لبس ثوبًا جديدًا، وما يقول إذا وضع ثوبه، من حصن المسلم. بلا إعلانات.',
+     'أدعية لبس الثوب كما وردت في حصن المسلم. اضغط على الدعاء لتعدّه.', 'clothes'),
+    ('azkar-alwudu', (8, 9), 'أذكار الوضوء',
+     'أذكار الوضوء: الذكر قبل الوضوء وبعده | نبض الذكر',
+     'الذكر قبل الوضوء والذكر بعد الفراغ من الوضوء، مكتوب بالتشكيل كما ورد في حصن المسلم، مع عداد. بلا إعلانات.',
+     'الذكر قبل الوضوء وبعد الفراغ منه كما ورد في حصن المسلم. اضغط على الذكر لتعدّه.', 'wudu'),
+    ('dua-almareed', (49, 124), 'دعاء المريض',
+     'دعاء المريض والدعاء للمريض في عيادته | نبض الذكر',
+     'الدعاء للمريض في عيادته، وما يقول من أحس وجعًا في جسده، مكتوب بالتشكيل كما ورد في حصن المسلم. بلا إعلانات.',
+     'الدعاء للمريض في عيادته، وما يقول من أحس وجعًا في جسده، كما ورد في حصن المسلم. اضغط على الدعاء لتعدّه.', 'sick'),
+    ('dua-almatar', (64, 65, 62, 61, 63), 'دعاء نزول المطر',
+     'دعاء نزول المطر والرعد والريح مكتوب | نبض الذكر',
+     'الدعاء إذا نزل المطر، والذكر بعد نزوله، ودعاء الرعد والريح، ومن أدعية الاستسقاء، من حصن المسلم. بلا إعلانات.',
+     'دعاء نزول المطر وما يتصل به كما ورد في حصن المسلم. اضغط على الدعاء لتعدّه.', 'rain'),
+]
+# The REPEAT field says 1, but the book's own text of this item says (سبع مرات): count it 7 times.
+REPEAT_FROM_TEXT = {148: (7, 'سبع مرات')}
+RELATED = {
+    'azkar-alsabah': ['azkar-almasaa', 'azkar-alnawm', 'azkar-baad-alsalah', 'sebha'],
+    'azkar-almasaa': ['azkar-alsabah', 'azkar-alnawm', 'sebha'],
+    'azkar-alnawm': ['azkar-alistiqaz', 'azkar-almasaa', 'dua-alhamm-walkarb'],
+    'azkar-baad-alsalah': ['azkar-aladhan', 'dua-almasjid', 'dua-alistikhara', 'sebha'],
+    'azkar-alistiqaz': ['azkar-alsabah', 'dua-libs-althawb', 'azkar-alwudu'],
+    'sebha': ['azkar-alsabah', 'azkar-almasaa', 'azkar-baad-alsalah'],
+    'dua-alistikhara': ['azkar-baad-alsalah', 'dua-alhamm-walkarb', 'dua-alsafar'],
+    'dua-alsafar': ['dua-almanzil', 'dua-alistikhara', 'dua-almatar'],
+    'dua-almasjid': ['azkar-alwudu', 'azkar-aladhan', 'azkar-baad-alsalah'],
+    'dua-alhamm-walkarb': ['dua-alistikhara', 'dua-almareed', 'azkar-alsabah'],
+    'dua-almanzil': ['dua-alsafar', 'dua-almasjid', 'dua-libs-althawb'],
+    'azkar-aladhan': ['dua-almasjid', 'azkar-alwudu', 'azkar-baad-alsalah'],
+    'dua-libs-althawb': ['dua-almanzil', 'azkar-alistiqaz', 'azkar-alsabah'],
+    'azkar-alwudu': ['azkar-aladhan', 'dua-almasjid', 'azkar-baad-alsalah'],
+    'dua-almareed': ['dua-alhamm-walkarb', 'azkar-alsabah', 'azkar-alnawm'],
+    'dua-almatar': ['dua-alsafar', 'dua-alhamm-walkarb', 'azkar-alsabah'],
+}
 TASBIH = ['سُبْحَانَ اللَّهِ', 'الْحَمْدُ لِلَّهِ', 'اللَّهُ أَكْبَرُ', 'لَا إِلَهَ إِلَّا اللَّهُ', 'أَسْتَغْفِرُ اللَّهَ',
           'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ']
 NAV = [('', 'الرئيسية'), ('azkar-alsabah', 'الصباح'), ('azkar-almasaa', 'المساء'), ('azkar-alnawm', 'النوم'),
@@ -71,6 +136,48 @@ def split_notes(text):
     notes = [n.strip() for n in re.findall(r'\[([^\]]+)\]', text)]
     main = re.sub(r'\s*\[[^\]]+\]', '', text).strip()
     return main, notes
+
+
+def names():
+    d = {s: h for s, _, h, *_ in PAGES + GUIDES}
+    d['sebha'] = 'مسبحة إلكترونية'
+    return d
+
+
+def related(slug):
+    nm = names()
+    tiles = ''.join(f'<li><a href="../{s}/"><b>{E(nm[s])}</b></a></li>' for s in RELATED[slug])
+    return f'''<nav class="rel" aria-label="صفحات ذات صلة"><h2>أذكار وأدعية ذات صلة</h2>
+<ul class="tiles">{tiles}<li><a href="../"><b>كل الأذكار والأدعية</b></a></li></ul></nav>'''
+
+
+def dhikr_li(n, iid, main, note_html, rep):
+    return f'''<li class="dhikr" data-id="{n}-{iid}" data-n="{rep}">
+<button type="button" class="tap" aria-label="عدّ هذا الذكر">
+<span class="t">{E(main)}</span>{note_html}
+<span class="cnt"><span class="left">{times(rep)}</span></span>
+</button></li>'''
+
+
+def guide_items(n):
+    """A guide chapter's items, whole text, with the count the book's text gives."""
+    book, items = chapter(n)
+    out = []
+    for iid, text, rep in items:
+        if iid in REPEAT_FROM_TEXT:
+            rep, says = REPEAT_FROM_TEXT[iid]
+            assert says in text, iid
+        out.append((iid, text, rep))
+    return book, out
+
+
+def mid_card(campaign, slug):
+    return app_card(campaign, slug).replace('<aside', '<li class="mid"><aside', 1).replace('</aside>', '</aside></li>')
+
+
+def webpage_ld(slug, h1):
+    return {'@context': 'https://schema.org', '@type': 'WebPage', 'name': h1, 'inLanguage': 'ar', 'url': BASE + slug + '/',
+            'isPartOf': {'@type': 'WebSite', 'name': 'أذكار المسلم | نبض الذكر', 'url': BASE}}
 
 
 def app_card(campaign, where):
@@ -141,21 +248,43 @@ def build():
             main, notes = split_notes(text)
             evening = slug == 'azkar-almasaa'
             note_html = ''.join(f'<p class="note{" hl" if evening and "أمسى" in nt else ""}">{E(nt)}</p>' for nt in notes)
-            cards.append(f'''<li class="dhikr" data-id="{n}-{iid}" data-n="{rep}">
-<button type="button" class="tap" aria-label="عدّ هذا الذكر">
-<span class="t">{E(main)}</span>{note_html}
-<span class="cnt"><span class="left">{times(rep)}</span></span>
-</button></li>''')
+            cards.append(dhikr_li(n, iid, main, note_html, rep))
             if i == 2:
-                cards.append(app_card(campaign, slug).replace('<aside', '<li class="mid"><aside', 1).replace('</aside>', '</aside></li>'))
+                cards.append(mid_card(campaign, slug))
         body = f'''<h1>{E(h1)}</h1>
 <p class="lead">{E(intro)}</p>
 <div class="bar" aria-live="polite"><span class="done">0</span> من {len(items)} <button type="button" class="reset">ابدأ من جديد</button></div>
 <ol class="list">{''.join(cards)}</ol>
-<p class="src">المصدر: حصن المسلم، باب «{E(book)}».</p>'''
-        ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': h1, 'inLanguage': 'ar', 'url': BASE + slug + '/',
-              'isPartOf': {'@type': 'WebSite', 'name': 'أذكار المسلم | نبض الذكر', 'url': BASE}}
-        urls.append(page(slug, title, desc, body, campaign, ld))
+<p class="src">المصدر: حصن المسلم، باب «{E(book)}».</p>
+{related(slug)}'''
+        urls.append(page(slug, title, desc, body, campaign, webpage_ld(slug, h1)))
+
+    for slug, chapters, h1, title, desc, intro, campaign in GUIDES:
+        books, sections, total, mid = [], [], 0, False
+        size = sum(len(chapter(n)[1]) for n in chapters)
+        for n in chapters:
+            book, items = guide_items(n)
+            books.append(book)
+            cards = []
+            for iid, text, rep in items:
+                cards.append(dhikr_li(n, iid, text, '', rep))
+                total += 1
+                # One app card in the middle, after the third item, when more items follow.
+                if len(chapters) == 1 and total == 3 and size > 3:
+                    cards.append(mid_card(campaign, slug))
+            head = f'<h2>{E(book)}</h2>\n' if len(chapters) > 1 else ''
+            sections.append(f'{head}<ol class="list">{"".join(cards)}</ol>')
+            if len(chapters) > 1 and not mid and total >= 3 and total < size:
+                sections.append(app_card(campaign, slug))
+                mid = True
+        src = f'باب «{E(books[0])}»' if len(books) == 1 else 'الأبواب: ' + '، '.join(f'«{E(b)}»' for b in books)
+        body = f'''<h1>{E(h1)}</h1>
+<p class="lead">{E(intro)}</p>
+<div class="bar" aria-live="polite"><span class="done">0</span> من {total} <button type="button" class="reset">ابدأ من جديد</button></div>
+{chr(10).join(sections)}
+<p class="src">المصدر: حصن المسلم، {src}.</p>
+{related(slug)}'''
+        urls.append(page(slug, title, desc, body, campaign, webpage_ld(slug, h1)))
 
     beads = ''.join(f'<button type="button" class="pick" data-t="{E(t)}">{E(t)}</button>' for t in TASBIH)
     body = f'''<h1>مسبحة إلكترونية</h1>
@@ -165,16 +294,21 @@ def build():
 <button type="button" id="s-tap" class="bead" aria-label="سبّح"><span id="s-count">0</span></button>
 <div class="row"><label>الهدف <select id="s-goal"><option>33</option><option selected>100</option><option>1000</option></select></label>
 <button type="button" id="s-reset" class="btn ghost">تصفير</button></div>
-<p id="s-total" class="src"></p></div>'''
+<p id="s-total" class="src"></p></div>
+{related('sebha')}'''
     urls.append(page('sebha', 'مسبحة إلكترونية أونلاين: عداد التسبيح | نبض الذكر',
                      'مسبحة إلكترونية مجانية في المتصفح: عداد تسبيح واستغفار مع هدف واهتزاز. بلا إعلانات وبلا تسجيل.', body, 'sebha'))
 
     tiles = ''.join(f'<li><a href="{s}/"><b>{E(h)}</b><span>{count_adhkar(len(chapter(n)[1]))}</span></a></li>' for s, n, h, *_ in PAGES)
+    guide_tiles = ''.join(f'<li><a href="{s}/"><b>{E(h)}</b><span>{count_adhkar(sum(len(chapter(n)[1]) for n in ch))}</span></a></li>'
+                          for s, ch, h, *_ in GUIDES)
     body = f'''<h1>أذكار المسلم اليومية مع عداد</h1>
-<p class="lead">أذكار الصباح والمساء والنوم وبعد الصلاة، مكتوبة كاملة من حصن المسلم، مع عداد لكل ذكر ومسبحة إلكترونية.</p>
-<ul class="tiles">{tiles}<li><a href="sebha/"><b>مسبحة إلكترونية</b><span>عداد تسبيح واستغفار</span></a></li></ul>'''
+<p class="lead">أذكار الصباح والمساء والنوم وبعد الصلاة، وأدعية الاستخارة والسفر والمسجد والمطر وغيرها، مكتوبة كاملة من حصن المسلم، مع عداد لكل ذكر ومسبحة إلكترونية.</p>
+<ul class="tiles">{tiles}<li><a href="sebha/"><b>مسبحة إلكترونية</b><span>عداد تسبيح واستغفار</span></a></li></ul>
+<h2>أدعية من حصن المسلم</h2>
+<ul class="tiles">{guide_tiles}</ul>'''
     urls.insert(0, page('', 'أذكار الصباح والمساء والنوم مكتوبة مع عداد | نبض الذكر',
-                        'أذكار المسلم اليومية مكتوبة كاملة من حصن المسلم: الصباح والمساء والنوم وبعد الصلاة، مع عداد ومسبحة إلكترونية. بلا إعلانات.',
+                        'أذكار المسلم اليومية وأدعيته مكتوبة كاملة من حصن المسلم: الصباح والمساء والنوم وبعد الصلاة، والاستخارة والسفر والمطر، مع عداد. بلا إعلانات.',
                         body, 'home', {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'أذكار المسلم | نبض الذكر', 'url': BASE, 'inLanguage': 'ar'}))
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
@@ -182,19 +316,34 @@ def build():
 
 
 def check(urls):
+    from collections import Counter
     total = 0
     for n in (27, 28, 25, 1):
         for iid, text, rep in chapter(n)[1]:
             main, notes = split_notes(text)
             assert main and rep >= 1, iid
             # Nothing of the book's text may be lost by the split.
-            from collections import Counter
             assert Counter(re.sub(r'\s+', '', main + ''.join(notes))) == Counter(re.sub(r'[\s\[\]]+', '', text)), iid
             total += 1
+    for slug, chapters, *_ in GUIDES:
+        t = (OUT / slug / 'index.html').read_text(encoding='utf-8')
+        shown = {m[0]: html.unescape(m[1]) for m in re.findall(r'data-id="([\d-]+)"[^>]*>\s*<button[^>]*>\s*<span class="t">(.*?)</span>', t, re.S)}
+        want = {f'{n}-{iid}': text for n in chapters for iid, text, _ in chapter(n)[1]}
+        assert shown.keys() == want.keys(), slug
+        for k, text in want.items():
+            # Shown whole: same string as the book's, and the same letters (Counter) as a second proof.
+            assert shown[k] == text and Counter(shown[k]) == Counter(text), (slug, k)
+            total += 1
+    sitemap = (OUT / 'sitemap.xml').read_text(encoding='utf-8')
     for u in urls:
         p = OUT / u[len(BASE):] / 'index.html'
         t = p.read_text(encoding='utf-8')
         assert t.count('<h1>') == 1 and 'hisnmuslim.com' in t and 'utm_campaign' in t, u
+        assert f'<link rel="canonical" href="{u}">' in t and f'<loc>{u}</loc>' in sitemap, u
+        title = html.unescape(re.search(r'<title>(.*?)</title>', t).group(1))
+        desc = html.unescape(re.search(r'<meta name="description" content="(.*?)">', t).group(1))
+        assert len(title) <= 60 and len(desc) <= 155, (u, len(title), len(desc))
+    assert 'google-site-verification' in (OUT / 'index.html').read_text(encoding='utf-8')
     return total
 
 
