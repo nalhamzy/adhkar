@@ -275,6 +275,26 @@ def app_card(campaign, where):
 </aside>'''
 
 
+def store_click(store, placement):
+    """GA event on a store tap (APP_BANNER_RULES.md); the link still opens the store if GA is blocked."""
+    return f'''onclick="window.gtag&amp;&amp;gtag('event','store_click',{{store:'{store}',placement:'{placement}'}})"'''
+
+
+def app_bar(depth):
+    """The slim app bar at the very top of every page, above the header (owner, 2026-12-13).
+    Both stores are live (checked 2026-12-13: App Store id6763749238 and Play com.idealai.dhikr answer 200)."""
+    return (f'<aside class="appbar" aria-label="تطبيق نبض الذكر"><img src="{depth}icon.png" alt="" width="24" height="24">'
+            f'<span>حمّل التطبيق مجاناً</span><span class="appbar-st">'
+            f'<a href="{E(PLAY + "top-bar")}" {store_click("android", "top_bar")}>Google Play</a>'
+            f'<a href="{APPLE}" {store_click("ios", "top_bar")}>App Store</a></span></aside>')
+
+
+def hero_cta():
+    """On the home page the app is the first call to action."""
+    return (f'<p class="row hero-app"><a class="btn" href="{E(PLAY + "home-hero")}" {store_click("android", "home_hero")}>حمّل نبض الذكر من Google Play</a>'
+            f'<a class="btn ghost" href="{APPLE}" {store_click("ios", "home_hero")}>App Store</a></p>')
+
+
 def page(slug, title, desc, body, campaign, ld=None):
     depth = '../' if slug else ''
     url = BASE + (slug + '/' if slug else '')
@@ -299,6 +319,7 @@ def page(slug, title, desc, body, campaign, ld=None):
 {GA_TAG}
 </head>
 <body>
+{app_bar(depth)}
 <header class="top"><a class="brand" href="{depth}">نبض الذكر</a><nav aria-label="الأقسام">{nav}</nav></header>
 <main>
 {body}
@@ -394,6 +415,7 @@ def build():
                           for s, ch, h, *_ in GUIDES)
     body = f'''<h1>أذكار المسلم اليومية مع عداد</h1>
 <p class="lead">أذكار الصباح والمساء والنوم وبعد الصلاة، وأدعية الاستخارة والسفر والمسجد والمطر وغيرها، مكتوبة كاملة من حصن المسلم، مع عداد لكل ذكر ومسبحة إلكترونية.</p>
+{hero_cta()}
 <ul class="tiles">{tiles}<li><a href="sebha/"><b>مسبحة إلكترونية</b><span>عداد تسبيح واستغفار</span></a></li></ul>
 <h2>أدعية من حصن المسلم</h2>
 <ul class="tiles">{guide_tiles}</ul>'''
@@ -430,6 +452,7 @@ def check(urls):
         t = p.read_text(encoding='utf-8')
         assert t.count('<h1>') == 1 and 'hisnmuslim.com' in t and 'utm_campaign' in t, u
         assert t.count(GA_TAG) == 1 and t.count('googletagmanager.com/gtag/js') == 1, u
+        assert t.count('class="appbar"') == 1 and '<body>\n<aside class="appbar"' in t and 'utm_campaign%3Dtop-bar' in t, u
         assert f'<link rel="canonical" href="{u}">' in t and f'<loc>{u}</loc>' in sitemap, u
         title = html.unescape(re.search(r'<title>(.*?)</title>', t).group(1))
         desc = html.unescape(re.search(r'<meta name="description" content="(.*?)">', t).group(1))
