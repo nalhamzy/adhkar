@@ -26,6 +26,7 @@ button{font:inherit;cursor:pointer}
 .tap:active{transform:scale(.995)}
 .t{font-family:Amiri,"Traditional Arabic",serif;font-size:1.45rem;line-height:2}
 .note{margin:0;color:var(--mute);font-size:.95rem;border-inline-start:3px solid var(--line);padding-inline-start:10px}
+.note.ref{display:block;margin-top:8px;font-size:.85rem;font-family:inherit}
 .note.hl{color:var(--ink);border-color:var(--gold);font-weight:600}
 .cnt{align-self:flex-end;background:var(--bg);border-radius:999px;padding:4px 14px;font-weight:600;color:var(--green);font-variant-numeric:tabular-nums}
 .dhikr.done .tap{background:var(--done);border-color:var(--green)}

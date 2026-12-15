@@ -170,13 +170,47 @@ GUIDES += [
      'دعاء رؤية الهلال مكتوبًا بالتشكيل كما ورد في حصن المسلم، مع عداد. بلا إعلانات وبلا تسجيل.',
      'دعاء رؤية الهلال كما ورد في حصن المسلم.', 'hilal'),
 ]
+GUIDES += [
+    # Round 4, added 2026-12-15 (chapters 22, 23, 17, 19; raw API files in data/). Each item also shows
+    # its hadith source (SOURCES), checked word for word (harakat removed) against the six books.
+    ('altashahhud', (22, 23), 'التشهد والصلاة الإبراهيمية',
+     'التشهد والصلاة الإبراهيمية مكتوبة بالتشكيل | نبض الذكر',
+     'التشهد (التحيات) والصلاة الإبراهيمية مكتوبة بالتشكيل من حصن المسلم، مع رقم كل حديث في البخاري ومسلم، وعداد. بلا إعلانات.',
+     'التشهد والصلاة على النبي ﷺ بعد التشهد كما وردت في حصن المسلم، وتحت كل نص مصدره من كتب الحديث. اضغط على الذكر لتعدّه.',
+     'tashahhud'),
+    ('dua-alrukoo-walsujood', (17, 19), 'دعاء الركوع والسجود',
+     'دعاء الركوع والسجود مكتوب مع مصادره | نبض الذكر',
+     'أذكار الركوع والسجود مكتوبة بالتشكيل من حصن المسلم، مع مصدر كل ذكر ورقمه في مسلم والبخاري والسنن، وعداد. بلا إعلانات.',
+     'ما يقال في الركوع وفي السجود كما ورد في حصن المسلم، وتحت كل ذكر مصدره من كتب الحديث. اضغط على الذكر لتعدّه.',
+     'rukoo-sujood'),
+]
+# Hadith sources for the round-4 items. Numbers are the standard ones (as on sunnah.com); every wording
+# was found whole, harakat aside, in the hadith named (hadith-api mirror of the six books, 2026-12-15).
+SOURCES = {
+    52: 'رواه البخاري (6265)، ونحوه في البخاري (831) ومسلم (402)، عن ابن مسعود رضي الله عنه.',
+    53: 'رواه البخاري (3370) عن كعب بن عجرة رضي الله عنه.',
+    54: 'رواه مسلم (407) عن أبي حميد الساعدي رضي الله عنه.',
+    33: 'رواه مسلم (772) عن حذيفة رضي الله عنه، والعدد ثلاثًا عند الترمذي (261) وابن ماجه (888).',
+    34: 'رواه البخاري (794) ومسلم (484) عن عائشة رضي الله عنها.',
+    35: 'رواه مسلم (487) عن عائشة رضي الله عنها.',
+    37: 'رواه أبو داود (873) والنسائي (1049) عن عوف بن مالك رضي الله عنه.',
+    41: 'رواه مسلم (772) عن حذيفة رضي الله عنه، والعدد ثلاثًا عند الترمذي (261) وابن ماجه (888).',
+    42: 'رواه البخاري (794) ومسلم (484) عن عائشة رضي الله عنها.',
+    43: 'رواه مسلم (487) عن عائشة رضي الله عنها.',
+    44: 'رواه مسلم (771) عن علي رضي الله عنه.',
+    45: 'رواه أبو داود (873) والنسائي (1132) عن عوف بن مالك رضي الله عنه.',
+    46: 'رواه مسلم (483) عن أبي هريرة رضي الله عنه.',
+    47: 'رواه مسلم (486) عن عائشة رضي الله عنها بلفظ «اللهم أعوذ»، وبزيادة «إني» عند أبي داود (1427) والنسائي (1747) وابن ماجه (3841).',
+}
+# Items left out: part of the text could not be checked against the six books.
+SKIP = {36: 'دعاء «اللَّهُمَّ لَكَ رَكَعْتُ...» في حصن المسلم فيه زيادة بين معقوفين لم نجدها في الكتب الستة، فلم ننقله هنا؛ وأصله في صحيح مسلم (771) عن علي رضي الله عنه.'}
 # The REPEAT field says 1, but the book's own text of the item gives the count: count it that many times.
 REPEAT_FROM_TEXT = {148: (7, 'سبع مرات'), 119: (3, 'ثلاث مرات'), 195: (100, 'مائة مرة')}
 RELATED = {
     'azkar-alsabah': ['azkar-almasaa', 'azkar-alnawm', 'azkar-baad-alsalah', 'sebha'],
     'azkar-almasaa': ['azkar-alsabah', 'azkar-alnawm', 'sebha'],
     'azkar-alnawm': ['azkar-alistiqaz', 'azkar-almasaa', 'dua-alhamm-walkarb', 'dua-alqunut'],
-    'azkar-baad-alsalah': ['azkar-aladhan', 'dua-almasjid', 'dua-alistikhara', 'dua-alistiftah', 'sebha'],
+    'azkar-baad-alsalah': ['altashahhud', 'dua-alrukoo-walsujood', 'azkar-aladhan', 'dua-almasjid', 'dua-alistikhara', 'dua-alistiftah', 'sebha'],
     'azkar-alistiqaz': ['azkar-alsabah', 'dua-libs-althawb', 'azkar-alwudu'],
     'sebha': ['azkar-alsabah', 'azkar-almasaa', 'azkar-baad-alsalah'],
     'dua-alistikhara': ['azkar-baad-alsalah', 'dua-alhamm-walkarb', 'dua-alsafar'],
@@ -192,14 +226,16 @@ RELATED = {
     'dua-altaam': ['dua-aliftar', 'dua-almanzil', 'dua-libs-althawb'],
     'dua-alkhalaa': ['azkar-alwudu', 'dua-almanzil', 'dua-libs-althawb'],
     'dua-salat-aljanaza': ['dua-almareed', 'dua-alhamm-walkarb', 'azkar-baad-alsalah'],
-    'dua-alqunut': ['azkar-baad-alsalah', 'dua-alistiftah', 'azkar-alnawm', 'dua-alistikhara'],
+    'dua-alqunut': ['azkar-baad-alsalah', 'dua-alistiftah', 'dua-alrukoo-walsujood', 'azkar-alnawm', 'dua-alistikhara'],
     'dua-alghadab': ['dua-alhamm-walkarb', 'kaffarat-almajlis', 'azkar-alsabah'],
     'dua-alutas': ['dua-man-raa-mubtala', 'kaffarat-almajlis', 'dua-altaam'],
     'dua-alsouq': ['dua-alsafar', 'dua-qada-aldayn', 'dua-almanzil', 'azkar-alsabah'],
     'dua-man-raa-mubtala': ['dua-almareed', 'dua-alutas', 'dua-alhamm-walkarb'],
     'kaffarat-almajlis': ['dua-alghadab', 'dua-alutas', 'sebha'],
     'dua-aliftar': ['dua-altaam', 'dua-ruyat-alhilal', 'azkar-almasaa', 'dua-alqunut'],
-    'dua-alistiftah': ['azkar-baad-alsalah', 'dua-alqunut', 'azkar-aladhan', 'dua-almasjid'],
+    'dua-alistiftah': ['dua-alrukoo-walsujood', 'altashahhud', 'azkar-baad-alsalah', 'dua-alqunut', 'azkar-aladhan', 'dua-almasjid'],
+    'altashahhud': ['dua-alistiftah', 'dua-alrukoo-walsujood', 'azkar-baad-alsalah', 'dua-alqunut'],
+    'dua-alrukoo-walsujood': ['dua-alistiftah', 'altashahhud', 'azkar-baad-alsalah', 'dua-alqunut'],
     'dua-qada-aldayn': ['dua-alhamm-walkarb', 'dua-alistikhara', 'dua-alsouq', 'azkar-alsabah'],
     'dua-ruyat-alhilal': ['dua-almatar', 'dua-aliftar', 'dua-alsafar', 'azkar-almasaa'],
 }
@@ -251,6 +287,8 @@ def guide_items(n):
     book, items = chapter(n)
     out = []
     for iid, text, rep in items:
+        if iid in SKIP:
+            continue
         if iid in REPEAT_FROM_TEXT:
             rep, says = REPEAT_FROM_TEXT[iid]
             assert says in re.sub(r'[ً-ْ]', '', text), iid  # compared without harakat
@@ -372,19 +410,21 @@ def build():
 
     for slug, chapters, h1, title, desc, intro, campaign in GUIDES:
         books, sections, total, mid = [], [], 0, False
-        size = sum(len(chapter(n)[1]) for n in chapters)
+        size = sum(len(guide_items(n)[1]) for n in chapters)
         for n in chapters:
             book, items = guide_items(n)
             books.append(book)
             cards = []
             for iid, text, rep in items:
-                cards.append(dhikr_li(n, iid, text, '', rep))
+                ref = f'<span class="note ref">{E(SOURCES[iid])}</span>' if iid in SOURCES else ''
+                cards.append(dhikr_li(n, iid, text, ref, rep))
                 total += 1
                 # One app card in the middle, after the third item, when more items follow.
                 if len(chapters) == 1 and total == 3 and size > 3:
                     cards.append(mid_card(campaign, slug))
             head = f'<h2>{E(book)}</h2>\n' if len(chapters) > 1 else ''
-            sections.append(f'{head}<ol class="list">{"".join(cards)}</ol>')
+            skipped = ''.join(f'<p class="src">{E(SKIP[i])}</p>' for i, *_ in chapter(n)[1] if i in SKIP)
+            sections.append(f'{head}<ol class="list">{"".join(cards)}</ol>{skipped}')
             if len(chapters) > 1 and not mid and total >= 3 and total < size:
                 sections.append(app_card(campaign, slug))
                 mid = True
@@ -411,7 +451,7 @@ def build():
                      'مسبحة إلكترونية مجانية في المتصفح: عداد تسبيح واستغفار مع هدف واهتزاز. بلا إعلانات وبلا تسجيل.', body, 'sebha'))
 
     tiles = ''.join(f'<li><a href="{s}/"><b>{E(h)}</b><span>{count_adhkar(len(chapter(n)[1]))}</span></a></li>' for s, n, h, *_ in PAGES)
-    guide_tiles = ''.join(f'<li><a href="{s}/"><b>{E(h)}</b><span>{count_adhkar(sum(len(chapter(n)[1]) for n in ch))}</span></a></li>'
+    guide_tiles = ''.join(f'<li><a href="{s}/"><b>{E(h)}</b><span>{count_adhkar(sum(len(guide_items(n)[1]) for n in ch))}</span></a></li>'
                           for s, ch, h, *_ in GUIDES)
     body = f'''<h1>أذكار المسلم اليومية مع عداد</h1>
 <p class="lead">أذكار الصباح والمساء والنوم وبعد الصلاة، وأدعية الاستخارة والسفر والمسجد والمطر وغيرها، مكتوبة كاملة من حصن المسلم، مع عداد لكل ذكر ومسبحة إلكترونية.</p>
@@ -440,12 +480,21 @@ def check(urls):
     for slug, chapters, *_ in GUIDES:
         t = (OUT / slug / 'index.html').read_text(encoding='utf-8')
         shown = {m[0]: html.unescape(m[1]) for m in re.findall(r'data-id="([\d-]+)"[^>]*>\s*<button[^>]*>\s*<span class="t">(.*?)</span>', t, re.S)}
-        want = {f'{n}-{iid}': text for n in chapters for iid, text, _ in chapter(n)[1]}
+        want = {f'{n}-{iid}': text for n in chapters for iid, text, _ in chapter(n)[1] if iid not in SKIP}
         assert shown.keys() == want.keys(), slug
         for k, text in want.items():
             # Shown whole: same string as the book's, and the same letters (Counter) as a second proof.
             assert shown[k] == text and Counter(shown[k]) == Counter(text), (slug, k)
             total += 1
+    # Round-4 pages: every item carries its checked hadith source, shown once on the page.
+    for slug, chapters, *_ in GUIDES:
+        ids = [iid for n in chapters for iid, *_ in chapter(n)[1]]
+        if any(i in SOURCES for i in ids):
+            t = (OUT / slug / 'index.html').read_text(encoding='utf-8')
+            for i in ids:
+                assert (i in SOURCES) != (i in SKIP), (slug, i)
+                if i in SOURCES:
+                    assert E(SOURCES[i]) in t, (slug, i)
     sitemap = (OUT / 'sitemap.xml').read_text(encoding='utf-8')
     for u in urls:
         p = OUT / u[len(BASE):] / 'index.html'
