@@ -7,6 +7,7 @@ fetched 2026-12-03). The only processing: bracketed notes [ ... ] are shown on t
 own line, and the repeat count comes from the book's REPEAT field. Every page links
 to the Nabd Al-Dhikr app, with a campaign tag so Play can count installs from it.
 """
+import hashlib
 import html
 import json
 import re
@@ -45,14 +46,14 @@ def chapter(n):
 
 PAGES = [
     # slug, chapter, h1, title, description, intro, campaign
-    ('azkar-alsabah', 27, 'أذكار الصباح مكتوبة مع عداد',
-     'أذكار الصباح مكتوبة كاملة مع عداد | نبض الذكر',
-     'أذكار الصباح كاملة مكتوبة بالتشكيل من حصن المسلم، مع عداد لكل ذكر يحفظ تقدمك اليوم. بلا إعلانات وبلا تسجيل.',
-     'أذكار الصباح كما وردت في حصن المسلم. اضغط على الذكر لتعدّه، ويُحفظ تقدمك على جهازك حتى نهاية اليوم.', 'morning'),
-    ('azkar-almasaa', 27, 'أذكار المساء مكتوبة مع عداد',
-     'أذكار المساء مكتوبة كاملة مع عداد | نبض الذكر',
-     'أذكار المساء كاملة مكتوبة بالتشكيل من حصن المسلم، مع ما يقال في المساء مكان الصباح، وعداد لكل ذكر. بلا إعلانات.',
-     'أذكار المساء كما وردت في حصن المسلم. ما يُقال في المساء بدل الصباح مكتوب تحت الذكر نفسه. اضغط على الذكر لتعدّه.', 'evening'),
+    ('azkar-alsabah', 27, 'أذكار الصباح مكتوبة كاملة مع عداد ومسبحة',
+     'أذكار الصباح مكتوبة كاملة مع عداد ومسبحة بدون نت | نبض الذكر',
+     'أذكار الصباح كاملة بالتشكيل من حصن المسلم، مع عدد مرات كل ذكر وعداد ومسبحة، وخط تكبّره كما تحب. تعمل بدون نت بعد أول زيارة.',
+     'أذكار الصباح كما وردت في حصن المسلم. اضغط على الذكر نفسه أو على المسبحة أسفل الشاشة لتعدّه، وكبّر الخط بزر «أ+».', 'morning'),
+    ('azkar-almasaa', 27, 'أذكار المساء مكتوبة كاملة بخط كبير مع عداد',
+     'أذكار المساء مكتوبة كاملة بخط كبير مع عداد | نبض الذكر',
+     'أذكار المساء كاملة بالتشكيل بصيغة المساء «أمسينا وأمسى الملك لله»، بخط كبير تزيده كما تحب، مع عداد ومسبحة. تعمل بدون نت بعد أول زيارة.',
+     'أذكار المساء من حصن المسلم بصيغة المساء. اضغط على الذكر نفسه أو على المسبحة أسفل الشاشة لتعدّه، وكبّر الخط بزر «أ+».', 'evening'),
     ('azkar-alnawm', 28, 'أذكار النوم مكتوبة مع عداد',
      'أذكار النوم مكتوبة كاملة مع عداد | نبض الذكر',
      'أذكار النوم كاملة مكتوبة بالتشكيل من حصن المسلم، مع عداد لكل ذكر. بلا إعلانات وبلا تسجيل.',
@@ -239,6 +240,21 @@ RELATED = {
     'dua-qada-aldayn': ['dua-alhamm-walkarb', 'dua-alistikhara', 'dua-alsouq', 'azkar-alsabah'],
     'dua-ruyat-alhilal': ['dua-almatar', 'dua-aliftar', 'dua-alsafar', 'azkar-almasaa'],
 }
+# Chapter 27 holds the morning and the evening adhkar together. The book itself says which items are for one
+# time only (إذا أصبح / إذا أمسى), so each page shows its own items; check() proves the book says so.
+MORNING_ONLY, EVENING_ONLY = (93, 94, 95), (97,)
+# REPEAT says 1, the item's text says سبع مرات.
+PAGE_REPEAT = {83: (7, 'سبع مرات')}
+# Every page except the two the directory sits on and the sebha, grouped by when it is said.
+GROUPS = [
+    ('الوضوء والصلاة والمسجد', ['azkar-alwudu', 'azkar-aladhan', 'dua-almasjid', 'dua-alistiftah', 'dua-alrukoo-walsujood', 'altashahhud',
+                                'azkar-baad-alsalah', 'dua-alqunut', 'dua-alistikhara', 'dua-salat-aljanaza']),
+    ('النوم والبيت واللباس والطعام', ['azkar-alnawm', 'azkar-alistiqaz', 'dua-libs-althawb', 'dua-alkhalaa', 'dua-almanzil', 'dua-altaam', 'dua-aliftar']),
+    ('السفر والسوق والمطر والهلال', ['dua-alsafar', 'dua-alsouq', 'dua-almatar', 'dua-ruyat-alhilal']),
+    ('الهم والمرض والناس', ['dua-alhamm-walkarb', 'dua-qada-aldayn', 'dua-almareed', 'dua-man-raa-mubtala', 'dua-alghadab', 'dua-alutas', 'kaffarat-almajlis']),
+]
+# The day the wording of a page last changed for readers (sitemap lastmod); no entry = no lastmod.
+LASTMOD = {'': '2026-12-19', 'azkar-alsabah': '2026-12-19', 'azkar-almasaa': '2026-12-19'}
 TASBIH = ['سُبْحَانَ اللَّهِ', 'الْحَمْدُ لِلَّهِ', 'اللَّهُ أَكْبَرُ', 'لَا إِلَهَ إِلَّا اللَّهُ', 'أَسْتَغْفِرُ اللَّهَ',
           'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ']
 NAV = [('', 'الرئيسية'), ('azkar-alsabah', 'الصباح'), ('azkar-almasaa', 'المساء'), ('azkar-alnawm', 'النوم'),
@@ -274,10 +290,90 @@ def related(slug):
 <ul class="tiles">{tiles}<li><a href="../"><b>كل الأذكار والأدعية</b></a></li></ul></nav>'''
 
 
-def dhikr_li(n, iid, main, note_html, rep):
-    return f'''<li class="dhikr" data-id="{n}-{iid}" data-n="{rep}">
+def bare(t):
+    """Letters only: no harakat, tatweel or punctuation, one form of alef, ya and the dagger/lam-alef spellings."""
+    t = re.sub(r'[\u064b-\u0652\u0670\u0640\u200f]', '', t)
+    t = re.sub('[أإآٱ]', 'ا', t).replace('ى', 'ي')
+    return re.sub(r'[^\u0621-\u064a]+', ' ', t).strip()
+
+
+def muslim_evening():
+    """The evening wording of item 77, whole, from Sahih Muslim 2723: its two quoted parts, joined."""
+    raw = json.loads((ROOT / 'data' / 'muslim-2723.json').read_text(encoding='utf-8'))['text'].replace('\u200f', '')
+    first, second = re.findall(r'"([^"]+)"', raw)[:2]
+    return f'{first.strip()} {second.strip()}'
+
+
+def page_items(slug, n):
+    """(id, main text, notes shown above it, notes shown below it, repeat) for one of PAGES."""
+    out = []
+    for iid, text, rep in chapter(n)[1]:
+        if (slug == 'azkar-almasaa' and iid in MORNING_ONLY) or (slug == 'azkar-alsabah' and iid in EVENING_ONLY):
+            continue
+        rep = PAGE_REPEAT.get(iid, (rep,))[0]
+        main, notes = split_notes(text)
+        above, below = [], notes
+        if slug == 'azkar-almasaa' and notes:
+            if iid == 77:
+                main, below = muslim_evening(), ['صيغة المساء كاملة كما رواها مسلم (2723) عن عبد الله بن مسعود رضي الله عنه.']
+            elif len(notes) == 1 and '...' not in notes[0]:  # the book writes the evening wording out in full
+                main, below = notes[0].split('قال:', 1)[1].strip(), ['صيغة المساء كما في حصن المسلم.']
+            else:  # the book gives only its first words: keep the morning text, with the book's note first
+                above, below = notes, []
+        out.append((iid, main, above, below, rep))
+    return out
+
+
+# How many of the first words name an item in the counts table (default 5), so that no phrase is cut badly.
+FIRST = {82: 4, 83: 2, 86: 7, 87: 3, 97: 4, 98: 6}
+
+
+def counts_table(items):
+    """The items said more than once: first words (the text's own), and how many times."""
+    rows = []
+    for iid, main, _, _, rep in items:
+        if rep > 1:
+            words = main.lstrip('(').split('))')[0].split()
+            first = 'سورة الإخلاص والمعوذتان' if iid == 76 else ' '.join(words[:FIRST.get(iid, 5)]).rstrip('،:') + (' …' if len(words) > FIRST.get(iid, 5) else '')
+            assert bare(first).split()[-1] not in ('الا', 'اله', 'لا'), iid  # never cut «لا إله إلا الله» short
+            rows.append(f'<tr><td><a href="#d{iid}">{E(first)}</a></td><td>{times(rep)}</td></tr>')
+    return f'<div class="tw"><table><thead><tr><th>الذكر</th><th>العدد</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+
+
+def directory(prefix='../'):
+    """Plain links to every other page of the site, grouped by when it is said."""
+    nm = names()
+    return ''.join(f'<h3>{E(t)}</h3><ul class="links">' + ''.join(f'<li><a href="{prefix}{s}/">{E(nm[s])}</a></li>' for s in slugs) + '</ul>'
+                   for t, slugs in GROUPS)
+
+
+TOOLS = (f'<span class="fs" role="group" aria-label="حجم الخط"><button type="button" class="fs-dn" aria-label="صغّر الخط">أ−</button>'
+         f'<button type="button" class="fs-up" aria-label="كبّر الخط">أ+</button></span><button type="button" class="reset">ابدأ من جديد</button>')
+BEAD = '<button type="button" class="fab" hidden aria-label="المسبحة: عدّ الذكر الحالي"><b></b><span>سبّح</span></button>'
+OFFLINE = '<p class="src off" hidden>✓ حُفظت الصفحات في متصفحك، وتفتح الآن بدون نت.</p>'
+
+
+def how_to(slug, items):
+    """What the morning and evening pages do. Every line here is tested (text size, counter, sebha, offline)."""
+    other, word = ('azkar-almasaa', 'المساء') if slug == 'azkar-alsabah' else ('azkar-alsabah', 'الصباح')
+    here = 'الصباح' if slug == 'azkar-alsabah' else 'المساء'
+    left = ('ذكر «أعوذ بكلمات الله التامات» يُقال في المساء كما في الكتاب، فتجده في' if slug == 'azkar-alsabah'
+            else 'في الباب نفسه ثلاثة أذكار تُقال في الصباح كما في الكتاب، فتجدها في')
+    return f'''<p class="src">{left} <a href="../{other}/">أذكار {word}</a>.</p>
+<h2>أذكار {here} بالعدد</h2>
+<p>في الصفحة {count_adhkar(len(items))}. هذه التي تُقال أكثر من مرة، والباقي مرة واحدة:</p>
+{counts_table(items)}
+<h2>العداد والمسبحة والخط الكبير وبدون نت</h2>
+<ul class="how"><li><b>العداد:</b> اضغط على الذكر فينقص العدد الباقي، وعند تمامه تنتقل الصفحة إلى الذكر التالي. يُحفظ تقدمك على جهازك حتى نهاية اليوم.</li>
+<li><b>المسبحة:</b> الزر المستدير أسفل الشاشة يعدّ الذكر الحالي، فلا تحتاج إلى البحث عنه بإصبعك. وللتسبيح الحر افتح <a href="../sebha/">المسبحة الإلكترونية</a>.</li>
+<li><b>خط كبير:</b> زر «أ+» أعلى القائمة يكبّر النص حتى الضعف تقريبًا، ويتذكر اختيارك في كل الصفحات.</li>
+<li><b>بدون نت:</b> افتح الموقع مرة واحدة وأنت متصل، فيحفظ متصفحك كل صفحاته، ثم تفتحها من الرابط نفسه دون إنترنت. إن مسحت بيانات المتصفح فافتحها مرة أخرى وأنت متصل.</li></ul>'''
+
+
+def dhikr_li(n, iid, main, note_html, rep, above=''):
+    return f'''<li class="dhikr" id="d{iid}" data-id="{n}-{iid}" data-n="{rep}">
 <button type="button" class="tap" aria-label="عدّ هذا الذكر">
-<span class="t">{E(main)}</span>{note_html}
+{above}<span class="t">{E(main)}</span>{note_html}
 <span class="cnt"><span class="left">{times(rep)}</span></span>
 </button></li>'''
 
@@ -333,6 +429,11 @@ def hero_cta():
             f'<a class="btn ghost" href="{APPLE}" {store_click("ios", "home_hero")}>App Store</a></p>')
 
 
+def asset_v(name):
+    """Short content hash, so a changed script or stylesheet is never mixed with an old page."""
+    return hashlib.sha256((ROOT / name).read_bytes().replace(b'\r\n', b'\n')).hexdigest()[:8]
+
+
 def page(slug, title, desc, body, campaign, ld=None):
     depth = '../' if slug else ''
     url = BASE + (slug + '/' if slug else '')
@@ -351,8 +452,9 @@ def page(slug, title, desc, body, campaign, ld=None):
 {'<meta name="google-site-verification" content="Y-gsYqESch3gqy-c6D6JP-3armjiHIMPgX2_01axOE8">' if not slug else ''}
 <link rel="icon" href="{depth}icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
-<link rel="stylesheet" href="{depth}style.css">
+<link rel="stylesheet" crossorigin href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<link rel="stylesheet" href="{depth}style.css?v={asset_v('style.css')}">
+<script>try{{document.documentElement.style.setProperty('--fs',[1,1.2,1.45,1.75,2.1][+localStorage.getItem('adhkar:fs')||0]||1)}}catch(e){{}}</script>
 {ldj}
 {GA_TAG}
 </head>
@@ -370,7 +472,7 @@ def page(slug, title, desc, body, campaign, ld=None):
 <p lang="en" dir="ltr">We use Google Analytics to count visits: which pages are viewed, the rough country and the type of device. We don't run ads or sell data. In the EU, UK and Switzerland it runs without analytics cookies.</p>
 <p>© 2026 Ideal AI · <a href="https://nalhamzy.github.io/nabdquran-web/">نور القرآن</a></p>
 </footer>
-<script src="{depth}app.js" defer></script>
+<script src="{depth}app.js?v={asset_v('app.js')}" defer></script>
 </body>
 </html>
 '''
@@ -391,21 +493,25 @@ def build():
     (OUT / '.nojekyll').write_text('')
     urls = []
     for slug, n, h1, title, desc, intro, campaign in PAGES:
-        book, items = chapter(n)
+        book, items = chapter(n)[0], page_items(slug, n)
+        both = slug in ('azkar-alsabah', 'azkar-almasaa')
         cards = []
-        for i, (iid, text, rep) in enumerate(items):
-            main, notes = split_notes(text)
-            evening = slug == 'azkar-almasaa'
-            note_html = ''.join(f'<p class="note{" hl" if evening and "أمسى" in nt else ""}">{E(nt)}</p>' for nt in notes)
-            cards.append(dhikr_li(n, iid, main, note_html, rep))
+        for i, (iid, main, above, below, rep) in enumerate(items):
+            above_html = ''.join(f'<span class="note hl">{E(nt)}</span>' for nt in above)
+            note_html = ''.join(f'<span class="note">{E(nt)}</span>' for nt in below)
+            cards.append(dhikr_li(n, iid, main, note_html, rep, above_html))
             if i == 2:
                 cards.append(mid_card(campaign, slug))
         body = f'''<h1>{E(h1)}</h1>
 <p class="lead">{E(intro)}</p>
-<div class="bar" aria-live="polite"><span class="done">0</span> من {len(items)} <button type="button" class="reset">ابدأ من جديد</button></div>
+{OFFLINE}
+<div class="bar"><span class="prog" aria-live="polite"><span class="done">0</span> من {len(items)}</span>{TOOLS}</div>
 <ol class="list">{''.join(cards)}</ol>
 <p class="src">المصدر: حصن المسلم، باب «{E(book)}».</p>
-{related(slug)}'''
+{how_to(slug, items) if both else ''}
+{related(slug)}
+{'<nav class="dir" aria-label="كل الصفحات"><h2>أذكار وأدعية بقية اليوم</h2>' + directory() + '</nav>' if both else ''}
+{BEAD}'''
         urls.append(page(slug, title, desc, body, campaign, webpage_ld(slug, h1)))
 
     for slug, chapters, h1, title, desc, intro, campaign in GUIDES:
@@ -431,7 +537,7 @@ def build():
         src = f'باب «{E(books[0])}»' if len(books) == 1 else 'الأبواب: ' + '، '.join(f'«{E(b)}»' for b in books)
         body = f'''<h1>{E(h1)}</h1>
 <p class="lead">{E(intro)}</p>
-<div class="bar" aria-live="polite"><span class="done">0</span> من {total} <button type="button" class="reset">ابدأ من جديد</button></div>
+<div class="bar"><span class="prog" aria-live="polite"><span class="done">0</span> من {total}</span>{TOOLS}</div>
 {chr(10).join(sections)}
 <p class="src">المصدر: حصن المسلم، {src}.</p>
 {related(slug)}'''
@@ -450,21 +556,48 @@ def build():
     urls.append(page('sebha', 'مسبحة إلكترونية أونلاين: عداد التسبيح | نبض الذكر',
                      'مسبحة إلكترونية مجانية في المتصفح: عداد تسبيح واستغفار مع هدف واهتزاز. بلا إعلانات وبلا تسجيل.', body, 'sebha'))
 
-    tiles = ''.join(f'<li><a href="{s}/"><b>{E(h)}</b><span>{count_adhkar(len(chapter(n)[1]))}</span></a></li>' for s, n, h, *_ in PAGES)
-    guide_tiles = ''.join(f'<li><a href="{s}/"><b>{E(h)}</b><span>{count_adhkar(sum(len(guide_items(n)[1]) for n in ch))}</span></a></li>'
-                          for s, ch, h, *_ in GUIDES)
-    body = f'''<h1>أذكار المسلم اليومية مع عداد</h1>
-<p class="lead">أذكار الصباح والمساء والنوم وبعد الصلاة، وأدعية الاستخارة والسفر والمسجد والمطر وغيرها، مكتوبة كاملة من حصن المسلم، مع عداد لكل ذكر ومسبحة إلكترونية.</p>
-{hero_cta()}
+    size = {s: len(page_items(s, n)) for s, n, *_ in PAGES}
+    size.update({s: sum(len(guide_items(n)[1]) for n in ch) for s, ch, *_ in GUIDES})
+    nm = names()
+    tile = lambda s: f'<li><a href="{s}/"><b>{E(nm[s])}</b><span>{count_adhkar(size[s])}</span></a></li>'
+    page_slugs = [s for s, *_ in PAGES]
+    tiles = ''.join(tile(s) for s in page_slugs)
+    guide_tiles = ''.join(f'<h3>{E(t)}</h3>\n<ul class="tiles">{"".join(tile(s) for s in slugs if s not in page_slugs)}</ul>\n' for t, slugs in GROUPS)
+    body = f'''<h1>أذكار الصباح والمساء مكتوبة كاملة مع عداد ومسبحة، بدون نت</h1>
+<p class="lead">أذكار الصباح والمساء والنوم وبعد الصلاة، وأدعية اليوم، مكتوبة كاملة بالتشكيل من حصن المسلم. اضغط لتعدّ، وكبّر الخط، واقرأها دون إنترنت بعد أول زيارة.</p>
+{OFFLINE}
 <ul class="tiles">{tiles}<li><a href="sebha/"><b>مسبحة إلكترونية</b><span>عداد تسبيح واستغفار</span></a></li></ul>
+{hero_cta()}
+<h2>كيف تقرأ الأذكار هنا بدون نت؟</h2>
+<ol class="how"><li>افتح الموقع مرة واحدة وأنت متصل بالإنترنت. يحفظ متصفحك كل الصفحات، وتظهر لك عبارة «حُفظت الصفحات».</li>
+<li>بعدها افتح <a href="azkar-alsabah/">أذكار الصباح</a> أو <a href="azkar-almasaa/">أذكار المساء</a> من الرابط نفسه دون إنترنت، ومعها العداد و<a href="sebha/">المسبحة</a>.</li>
+<li>كبّر الخط بزر «أ+» أعلى القائمة، ويبقى اختيارك محفوظًا.</li></ol>
 <h2>أدعية من حصن المسلم</h2>
-<ul class="tiles">{guide_tiles}</ul>'''
-    urls.insert(0, page('', 'أذكار الصباح والمساء والنوم مكتوبة مع عداد | نبض الذكر',
-                        'أذكار المسلم اليومية وأدعيته مكتوبة كاملة من حصن المسلم: الصباح والمساء والنوم وبعد الصلاة، والاستخارة والسفر والمطر، مع عداد. بلا إعلانات.',
+{guide_tiles}'''
+    urls.insert(0, page('', 'أذكار الصباح والمساء مكتوبة كاملة بالمسبحة بدون نت',
+                        'أذكار الصباح والمساء مكتوبة كاملة بالتشكيل من حصن المسلم، مع عداد ومسبحة وخط كبير، وتعمل بدون نت بعد أول زيارة. ومعها أذكار النوم والصلاة وأدعية اليوم.',
                         body, 'home', {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'أذكار المسلم | نبض الذكر', 'url': BASE, 'inLanguage': 'ar'}))
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                     + ''.join(f'<url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>\n', encoding='utf-8')
+                                     + ''.join(f'<url><loc>{u}</loc>{lastmod(u)}</url>\n' for u in urls) + '</urlset>\n', encoding='utf-8', newline='\n')
+    service_worker(urls)
     return urls
+
+
+def lastmod(url):
+    d = LASTMOD.get(url[len(BASE):].strip('/'))
+    return f'<lastmod>{d}</lastmod>' if d else ''
+
+
+def service_worker(urls):
+    """docs/sw.js: keeps every page and its assets for offline use. The cache name is a hash of them all."""
+    files = ['./' + u[len(BASE):] for u in urls] + [f'./{n}?v={asset_v(n)}' for n in ('style.css', 'app.js')] + ['./icon.png']
+    h = hashlib.sha256()
+    for f in files:
+        p = OUT / f.split('?')[0]
+        h.update(f.encode() + (p / 'index.html' if p.is_dir() else p).read_bytes())
+    sw = (ROOT / 'sw.js').read_text(encoding='utf-8')
+    assert sw.count('__VERSION__') == 1 and sw.count('__FILES__') == 1
+    (OUT / 'sw.js').write_text(sw.replace('__VERSION__', h.hexdigest()[:12]).replace('__FILES__', json.dumps(files)), encoding='utf-8', newline='\n')
 
 
 def check(urls):
@@ -477,6 +610,33 @@ def check(urls):
             # Nothing of the book's text may be lost by the split.
             assert Counter(re.sub(r'\s+', '', main + ''.join(notes))) == Counter(re.sub(r'[\s\[\]]+', '', text)), iid
             total += 1
+    plain = lambda t: re.sub(r'[\u064b-\u0652]', '', t)
+    raw27 = {iid: text for iid, text, _ in chapter(27)[1]}
+    assert all('إذا أصبح' in plain(raw27[i]) for i in MORNING_ONLY) and all('إذا أمسى' in plain(raw27[i]) for i in EVENING_ONLY)
+    assert all(says in plain(raw27[i]) for i, (_, says) in PAGE_REPEAT.items())
+    # Muslim's evening text is the book's item 77, letter for letter, once the book's own evening words are put in.
+    want77 = bare(split_notes(raw27[77])[0])
+    for a, b in (('اصبحنا واصبح', 'امسينا وامسي'), ('هذا اليوم', 'هذه الليلة'), ('ما بعده', 'ما بعدها')):
+        assert a in want77
+        want77 = want77.replace(a, b)
+    squash = lambda t: bare(t).replace(' ', '')
+    assert squash(muslim_evening()) == squash(want77), (bare(muslim_evening()), want77)
+    for slug, n, *_ in PAGES:
+        t = (OUT / slug / 'index.html').read_text(encoding='utf-8')
+        shown = {m[0]: html.unescape(m[1]) for m in re.findall(r'data-id="\d+-(\d+)".*?<span class="t">(.*?)</span>', t, re.S)}
+        raw = {str(iid): text for iid, text, _ in chapter(n)[1]}
+        left_out = {'azkar-almasaa': MORNING_ONLY, 'azkar-alsabah': EVENING_ONLY}.get(slug, ())
+        assert shown.keys() == raw.keys() - {str(i) for i in left_out}, slug
+        for k, v in shown.items():
+            # What is shown is a whole piece of the book's own string (or Muslim 2723, proved above).
+            assert v in re.sub(r'\s*\[[^\]]+\]', '', raw[k]) or v in raw[k] or (slug, k) == ('azkar-almasaa', '77'), (slug, k)
+        if slug == 'azkar-almasaa':
+            assert all(bare(shown[k]).startswith(w) for k, w in (('77', 'امسينا وامسي'), ('78', 'اللهم بك امسينا'), ('89', 'امسينا وامسي')))
+    every = [s for _, slugs in GROUPS for s in slugs] + ['azkar-alsabah', 'azkar-almasaa']
+    assert sorted(every) == sorted(s for s, *_ in PAGES + GUIDES), 'GROUPS must name every page once'
+    for p in ('', 'azkar-alsabah', 'azkar-almasaa'):  # the pages Google shows link to all the others
+        t, up = (OUT / p / 'index.html').read_text(encoding='utf-8'), '../' if p else ''
+        assert all(f'href="{up}{s}/"' in t for s in every + ['sebha'] if s != p), p
     for slug, chapters, *_ in GUIDES:
         t = (OUT / slug / 'index.html').read_text(encoding='utf-8')
         shown = {m[0]: html.unescape(m[1]) for m in re.findall(r'data-id="([\d-]+)"[^>]*>\s*<button[^>]*>\s*<span class="t">(.*?)</span>', t, re.S)}
