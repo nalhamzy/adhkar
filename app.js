@@ -13,8 +13,8 @@
   var buzz = function (ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* no vibration */ } };
 
   // Text size: five steps, the same list as the small script in the page head that applies it before first paint.
-  var SIZES = [1, 1.2, 1.45, 1.75, 2.1];
-  var up = document.querySelector('.fs-up'), dn = document.querySelector('.fs-dn');
+  var SIZES = [1, 1.2, 1.45, 1.75, 2.1], BIG = 3; // BIG: the step the one-tap "large text" button goes to
+  var up = document.querySelector('.fs-up'), dn = document.querySelector('.fs-dn'), big = document.querySelector('.big');
   if (up) {
     var step = Math.min(SIZES.length - 1, Math.max(0, +store.get('adhkar:fs') || 0));
     var size = function (move) {
@@ -22,10 +22,12 @@
       document.documentElement.style.setProperty('--fs', SIZES[step]);
       up.disabled = step === SIZES.length - 1;
       dn.disabled = step === 0;
+      if (big) big.setAttribute('aria-pressed', step >= BIG ? 'true' : 'false');
       if (move) store.set('adhkar:fs', step);
     };
     up.addEventListener('click', function () { size(1); });
     dn.addEventListener('click', function () { size(-1); });
+    if (big) big.addEventListener('click', function () { size(step >= BIG ? -step : BIG - step); });
     size(0);
   }
 

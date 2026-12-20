@@ -8,6 +8,8 @@ a{color:var(--green)}
 .appbar-st{display:flex;gap:6px}
 .appbar-st a{background:var(--bg);color:var(--green);border-radius:999px;padding:2px 12px;font-weight:600;text-decoration:none;white-space:nowrap}
 .hero-app{margin:0 0 16px}
+.quick{margin:0 0 10px;gap:8px}.quick .btn{padding:7px 14px}
+.big[aria-pressed=true]{background:var(--green);color:var(--bg)}
 .brand{font-weight:600;font-size:1.1rem;text-decoration:none;color:var(--green)}
 .top nav{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.95rem}
 .top nav a{text-decoration:none;color:var(--mute);padding:6px 2px}

@@ -46,14 +46,15 @@ def chapter(n):
 
 PAGES = [
     # slug, chapter, h1, title, description, intro, campaign
-    ('azkar-alsabah', 27, 'أذكار الصباح مكتوبة كاملة مع عداد ومسبحة',
-     'أذكار الصباح مكتوبة كاملة مع عداد ومسبحة بدون نت | نبض الذكر',
-     'أذكار الصباح كاملة بالتشكيل من حصن المسلم، مع عدد مرات كل ذكر وعداد ومسبحة، وخط تكبّره كما تحب. تعمل بدون نت بعد أول زيارة.',
-     'أذكار الصباح كما وردت في حصن المسلم. اضغط على الذكر نفسه أو على المسبحة أسفل الشاشة لتعدّه، وكبّر الخط بزر «أ+».', 'morning'),
-    ('azkar-almasaa', 27, 'أذكار المساء مكتوبة كاملة بخط كبير مع عداد',
-     'أذكار المساء مكتوبة كاملة بخط كبير مع عداد | نبض الذكر',
-     'أذكار المساء كاملة بالتشكيل بصيغة المساء «أمسينا وأمسى الملك لله»، بخط كبير تزيده كما تحب، مع عداد ومسبحة. تعمل بدون نت بعد أول زيارة.',
-     'أذكار المساء من حصن المسلم بصيغة المساء. اضغط على الذكر نفسه أو على المسبحة أسفل الشاشة لتعدّه، وكبّر الخط بزر «أ+».', 'evening'),
+    # Morning and evening are kept at equal strength: same features, same promise, each with its own wording.
+    ('azkar-alsabah', 27, 'أذكار الصباح مكتوبة كاملة بخط كبير مع عداد ومسبحة',
+     'أذكار الصباح مكتوبة كاملة مع عداد ومسبحة وخط كبير بدون نت',
+     'أذكار الصباح مكتوبة كاملة بالتشكيل من حصن المسلم، مع عداد لكل ذكر ومسبحة وخط كبير بلمسة. تعمل بدون نت بعد أول زيارة، بلا إعلانات.',
+     'أذكار الصباح كما وردت في حصن المسلم، مع عداد لكل ذكر ومسبحة أسفل الشاشة وخط كبير بلمسة، وتعمل بدون نت بعد أول زيارة. اضغط على الذكر لتعدّه.', 'morning'),
+    ('azkar-almasaa', 27, 'أذكار المساء مكتوبة كاملة بخط كبير مع عداد ومسبحة',
+     'أذكار المساء مكتوبة كاملة مع عداد ومسبحة وخط كبير بدون نت',
+     'أذكار المساء مكتوبة كاملة بالتشكيل من حصن المسلم، مع عداد لكل ذكر ومسبحة وخط كبير بلمسة. تعمل بدون نت بعد أول زيارة، بلا إعلانات.',
+     'أذكار المساء من حصن المسلم، مع عداد لكل ذكر ومسبحة أسفل الشاشة وخط كبير بلمسة، وتعمل بدون نت بعد أول زيارة. اضغط على الذكر لتعدّه.', 'evening'),
     ('azkar-alnawm', 28, 'أذكار النوم مكتوبة مع عداد',
      'أذكار النوم مكتوبة كاملة مع عداد | نبض الذكر',
      'أذكار النوم كاملة مكتوبة بالتشكيل من حصن المسلم، مع عداد لكل ذكر. بلا إعلانات وبلا تسجيل.',
@@ -254,7 +255,7 @@ GROUPS = [
     ('الهم والمرض والناس', ['dua-alhamm-walkarb', 'dua-qada-aldayn', 'dua-almareed', 'dua-man-raa-mubtala', 'dua-alghadab', 'dua-alutas', 'kaffarat-almajlis']),
 ]
 # The day the wording of a page last changed for readers (sitemap lastmod); no entry = no lastmod.
-LASTMOD = {'': '2026-12-19', 'azkar-alsabah': '2026-12-19', 'azkar-almasaa': '2026-12-19'}
+LASTMOD = {'': '2026-12-19', 'azkar-alsabah': '2026-12-20', 'azkar-almasaa': '2026-12-20'}
 TASBIH = ['سُبْحَانَ اللَّهِ', 'الْحَمْدُ لِلَّهِ', 'اللَّهُ أَكْبَرُ', 'لَا إِلَهَ إِلَّا اللَّهُ', 'أَسْتَغْفِرُ اللَّهَ',
           'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', 'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', 'اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ']
 NAV = [('', 'الرئيسية'), ('azkar-alsabah', 'الصباح'), ('azkar-almasaa', 'المساء'), ('azkar-alnawm', 'النوم'),
@@ -340,17 +341,27 @@ def counts_table(items):
     return f'<div class="tw"><table><thead><tr><th>الذكر</th><th>العدد</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
 
 
-def directory(prefix='../'):
-    """Plain links to every other page of the site, grouped by when it is said."""
-    nm = names()
-    return ''.join(f'<h3>{E(t)}</h3><ul class="links">' + ''.join(f'<li><a href="{prefix}{s}/">{E(nm[s])}</a></li>' for s in slugs) + '</ul>'
-                   for t, slugs in GROUPS)
+def directory(slug):
+    """Plain links to every other page of the site, grouped by when it is said. On every page except the home page
+    (which has the same list as tiles), so any page is one tap from any other."""
+    nm, prefix = names(), '../'
+    groups = [('الصباح والمساء والمسبحة', ['azkar-alsabah', 'azkar-almasaa', 'sebha'])] + GROUPS
+    groups = [(t, [s for s in slugs if s != slug]) for t, slugs in groups]
+    return '<nav class="dir" aria-label="كل الصفحات"><h2>كل الأذكار والأدعية</h2>' + ''.join(f'<h3>{E(t)}</h3><ul class="links">' + ''.join(f'<li><a href="{prefix}{s}/">{E(nm[s])}</a></li>' for s in slugs) + '</ul>'
+                   for t, slugs in groups) + '</nav>'
 
 
 TOOLS = (f'<span class="fs" role="group" aria-label="حجم الخط"><button type="button" class="fs-dn" aria-label="صغّر الخط">أ−</button>'
          f'<button type="button" class="fs-up" aria-label="كبّر الخط">أ+</button></span><button type="button" class="reset">ابدأ من جديد</button>')
 BEAD = '<button type="button" class="fab" hidden aria-label="المسبحة: عدّ الذكر الحالي"><b></b><span>سبّح</span></button>'
 OFFLINE = '<p class="src off" hidden>✓ حُفظت الصفحات في متصفحك، وتفتح الآن بدون نت.</p>'
+
+
+def quick(slug):
+    """One tap from the top of the morning and evening pages: large text, the counts, the other page."""
+    here, other, word = ('الصباح', 'azkar-almasaa', 'المساء') if slug == 'azkar-alsabah' else ('المساء', 'azkar-alsabah', 'الصباح')
+    return (f'<p class="row quick"><button type="button" class="btn ghost big" aria-pressed="false">خط كبير</button>'
+            f'<a class="btn ghost" href="#counts">أذكار {here} بالعدد</a><a class="btn ghost" href="../{other}/">أذكار {word}</a></p>')
 
 
 def how_to(slug, items):
@@ -360,13 +371,13 @@ def how_to(slug, items):
     left = ('ذكر «أعوذ بكلمات الله التامات» يُقال في المساء كما في الكتاب، فتجده في' if slug == 'azkar-alsabah'
             else 'في الباب نفسه ثلاثة أذكار تُقال في الصباح كما في الكتاب، فتجدها في')
     return f'''<p class="src">{left} <a href="../{other}/">أذكار {word}</a>.</p>
-<h2>أذكار {here} بالعدد</h2>
+<h2 id="counts">أذكار {here} بالعدد</h2>
 <p>في الصفحة {count_adhkar(len(items))}. هذه التي تُقال أكثر من مرة، والباقي مرة واحدة:</p>
 {counts_table(items)}
 <h2>العداد والمسبحة والخط الكبير وبدون نت</h2>
 <ul class="how"><li><b>العداد:</b> اضغط على الذكر فينقص العدد الباقي، وعند تمامه تنتقل الصفحة إلى الذكر التالي. يُحفظ تقدمك على جهازك حتى نهاية اليوم.</li>
 <li><b>المسبحة:</b> الزر المستدير أسفل الشاشة يعدّ الذكر الحالي، فلا تحتاج إلى البحث عنه بإصبعك. وللتسبيح الحر افتح <a href="../sebha/">المسبحة الإلكترونية</a>.</li>
-<li><b>خط كبير:</b> زر «أ+» أعلى القائمة يكبّر النص حتى الضعف تقريبًا، ويتذكر اختيارك في كل الصفحات.</li>
+<li><b>خط كبير:</b> زر «خط كبير» أعلى الصفحة يكبّر النص بلمسة، وزر «أ+» يكبّره درجة درجة حتى الضعف تقريبًا. يتذكر الموقع اختيارك في كل الصفحات.</li>
 <li><b>بدون نت:</b> افتح الموقع مرة واحدة وأنت متصل، فيحفظ متصفحك كل صفحاته، ثم تفتحها من الرابط نفسه دون إنترنت. إن مسحت بيانات المتصفح فافتحها مرة أخرى وأنت متصل.</li></ul>'''
 
 
@@ -504,13 +515,14 @@ def build():
                 cards.append(mid_card(campaign, slug))
         body = f'''<h1>{E(h1)}</h1>
 <p class="lead">{E(intro)}</p>
+{quick(slug) if both else ''}
 {OFFLINE}
 <div class="bar"><span class="prog" aria-live="polite"><span class="done">0</span> من {len(items)}</span>{TOOLS}</div>
 <ol class="list">{''.join(cards)}</ol>
 <p class="src">المصدر: حصن المسلم، باب «{E(book)}».</p>
 {how_to(slug, items) if both else ''}
 {related(slug)}
-{'<nav class="dir" aria-label="كل الصفحات"><h2>أذكار وأدعية بقية اليوم</h2>' + directory() + '</nav>' if both else ''}
+{directory(slug)}
 {BEAD}'''
         urls.append(page(slug, title, desc, body, campaign, webpage_ld(slug, h1)))
 
@@ -540,7 +552,8 @@ def build():
 <div class="bar"><span class="prog" aria-live="polite"><span class="done">0</span> من {total}</span>{TOOLS}</div>
 {chr(10).join(sections)}
 <p class="src">المصدر: حصن المسلم، {src}.</p>
-{related(slug)}'''
+{related(slug)}
+{directory(slug)}'''
         urls.append(page(slug, title, desc, body, campaign, webpage_ld(slug, h1)))
 
     beads = ''.join(f'<button type="button" class="pick" data-t="{E(t)}">{E(t)}</button>' for t in TASBIH)
@@ -552,7 +565,8 @@ def build():
 <div class="row"><label>الهدف <select id="s-goal"><option>33</option><option selected>100</option><option>1000</option></select></label>
 <button type="button" id="s-reset" class="btn ghost">تصفير</button></div>
 <p id="s-total" class="src"></p></div>
-{related('sebha')}'''
+{related('sebha')}
+{directory('sebha')}'''
     urls.append(page('sebha', 'مسبحة إلكترونية أونلاين: عداد التسبيح | نبض الذكر',
                      'مسبحة إلكترونية مجانية في المتصفح: عداد تسبيح واستغفار مع هدف واهتزاز. بلا إعلانات وبلا تسجيل.', body, 'sebha'))
 
@@ -634,7 +648,7 @@ def check(urls):
             assert all(bare(shown[k]).startswith(w) for k, w in (('77', 'امسينا وامسي'), ('78', 'اللهم بك امسينا'), ('89', 'امسينا وامسي')))
     every = [s for _, slugs in GROUPS for s in slugs] + ['azkar-alsabah', 'azkar-almasaa']
     assert sorted(every) == sorted(s for s, *_ in PAGES + GUIDES), 'GROUPS must name every page once'
-    for p in ('', 'azkar-alsabah', 'azkar-almasaa'):  # the pages Google shows link to all the others
+    for p in [''] + every + ['sebha']:  # every page links to all the others
         t, up = (OUT / p / 'index.html').read_text(encoding='utf-8'), '../' if p else ''
         assert all(f'href="{up}{s}/"' in t for s in every + ['sebha'] if s != p), p
     for slug, chapters, *_ in GUIDES:
