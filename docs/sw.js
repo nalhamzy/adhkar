@@ -2,7 +2,7 @@
 // Pages: the network first (4 seconds), then the saved copy. Assets carry a content hash, so the saved copy is right.
 // Only caches that start with "adhkar-" are touched: other sites share this origin.
 'use strict';
-var CACHE = 'adhkar-65d121bebe10';
+var CACHE = 'adhkar-fb2148bdc84b';
 var FONTS = 'adhkar-fonts';
 var FILES = ["./", "./azkar-alsabah/", "./azkar-almasaa/", "./azkar-alnawm/", "./azkar-baad-alsalah/", "./azkar-alistiqaz/", "./dua-alistikhara/", "./dua-alsafar/", "./dua-almasjid/", "./dua-alhamm-walkarb/", "./dua-almanzil/", "./azkar-aladhan/", "./dua-libs-althawb/", "./azkar-alwudu/", "./dua-almareed/", "./dua-almatar/", "./dua-altaam/", "./dua-alkhalaa/", "./dua-salat-aljanaza/", "./dua-alqunut/", "./dua-alghadab/", "./dua-alutas/", "./dua-alsouq/", "./dua-man-raa-mubtala/", "./kaffarat-almajlis/", "./dua-aliftar/", "./dua-alistiftah/", "./dua-qada-aldayn/", "./dua-ruyat-alhilal/", "./altashahhud/", "./dua-alrukoo-walsujood/", "./sebha/", "./style.css?v=b02ca2c6", "./app.js?v=7b071ead", "./icon.png"];
 

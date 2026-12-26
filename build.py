@@ -31,7 +31,7 @@ gtag("config","G-LGG5NC67BR",{allow_google_signals:false,allow_ad_personalizatio
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'docs'
-BASE = 'https://nalhamzy.github.io/adhkar/'
+BASE = 'https://adhkar.idealailabs.com/'
 PLAY = 'https://play.google.com/store/apps/details?id=com.idealai.dhikr&referrer=utm_source%3Dadhkar-site%26utm_medium%3Dweb%26utm_campaign%3D'
 APPLE = 'https://apps.apple.com/app/id6763749238'
 ICON = Path(r'C:\Users\PC\Documents\GitHub\nabddhikr-upgrade\assets\icon\app_icon.png')
@@ -591,6 +591,8 @@ def build():
     urls.insert(0, page('', 'أذكار الصباح والمساء مكتوبة كاملة بالمسبحة بدون نت',
                         'أذكار الصباح والمساء مكتوبة كاملة بالتشكيل من حصن المسلم، مع عداد ومسبحة وخط كبير، وتعمل بدون نت بعد أول زيارة. ومعها أذكار النوم والصلاة وأدعية اليوم.',
                         body, 'home', {'@context': 'https://schema.org', '@type': 'WebSite', 'name': 'أذكار المسلم | نبض الذكر', 'url': BASE, 'inLanguage': 'ar'}))
+    (OUT / 'CNAME').write_text('adhkar.idealailabs.com\n', encoding='utf-8', newline='\n')  # GitHub Pages custom address: without it the site goes down
+    (OUT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n', encoding='utf-8', newline='\n')
     (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                      + ''.join(f'<url><loc>{u}</loc>{lastmod(u)}</url>\n' for u in urls) + '</urlset>\n', encoding='utf-8', newline='\n')
     service_worker(urls)
